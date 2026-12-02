@@ -1,10 +1,9 @@
 'use client';
 
-import { Check, Copy, Globe, Server } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 
 const dockerCommand =
 	'docker run -d -p 36666:36666 -v mockzilla-data:/app/data --name mockzilla andrecrjr/mockzilla:latest';
@@ -22,146 +21,96 @@ export function QuickInstall() {
 	};
 
 	return (
-		<section className="bg-gradient-to-r from-primary to-purple-700 py-20 md:py-28">
+		<section className="border-y border-border/60 bg-muted/20 py-14 md:py-16">
 			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-				<div className="text-center mb-12">
-					<h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-						Quick Installation
-					</h2>
-					<p className="text-lg text-white/80 max-w-2xl mx-auto">
-						Choose your tool and start mocking in seconds
+				<div className="mb-8 max-w-2xl">
+					<h2 className="text-3xl font-bold text-foreground">Get started</h2>
+					<p className="mt-3 text-muted-foreground">
+						Run the server, use the CLI, or intercept requests in Chrome.
 					</p>
 				</div>
 
-				<div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-					{/* HTTP Server Card */}
-					<Card className="bg-white/10 backdrop-blur-sm border-white/20 p-6">
-						<div className="flex items-center gap-3 mb-4">
-							<div className="h-12 w-12 rounded-lg bg-white/20 flex items-center justify-center">
-								<Server className="h-6 w-6 text-white" />
-							</div>
-							<div>
-								<h3 className="text-xl font-bold text-white">HTTP Server</h3>
-								<p className="text-sm text-white/70">
-									Docker-based mock server
-								</p>
-							</div>
-						</div>
-
-						<div className="bg-black/30 rounded-lg p-3 mb-4 font-mono text-xs text-green-400 break-all">
-							$ {dockerCommand}
-						</div>
-						<p className="text-xs text-white/70 mb-4">
-							This project uses the official{' '}
-							<a
-								href="https://hub.docker.com/r/andrecrjr/mockzilla"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="underline hover:text-white"
-							>
-								andrecrjr/mockzilla
-							</a>{' '}
-							image. The similarly named{' '}
-							<a
-								href="https://hub.docker.com/r/mockzilla/mockzilla"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="underline hover:text-white"
-							>
-								mockzilla/mockzilla
-							</a>{' '}
-							belongs to a separate Go-based OpenAPI mock server at{' '}
-							<a
-								href="https://mockzilla.org"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="underline hover:text-white"
-							>
-								mockzilla.org
-							</a>
-							.
+				<div className="grid gap-8 md:grid-cols-3 md:gap-8">
+					<div className="border-t border-border/70 pt-5">
+						<h3 className="font-semibold text-foreground">HTTP server</h3>
+						<p className="mt-1 text-sm text-muted-foreground">
+							Run the Docker image locally and keep mock data in a volume.
 						</p>
-
-						<div className="flex gap-3">
+						<code className="mt-4 block overflow-x-auto rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 text-foreground">
+							{dockerCommand}
+						</code>
+						<div className="mt-4 flex items-center gap-4">
 							<Button
-								variant="secondary"
+								variant="outline"
 								size="sm"
 								onClick={handleCopyDocker}
-								className="gap-2 bg-white text-primary hover:bg-white/90"
+								className="gap-2"
 							>
 								{copied ? (
 									<Check className="h-4 w-4" />
 								) : (
 									<Copy className="h-4 w-4" />
 								)}
-								Copy Command
+								Copy command
 							</Button>
 							<a
-								href="/docs"
-								className="text-sm text-white/80 hover:text-white underline flex items-center"
+								href="https://hub.docker.com/r/andrecrjr/mockzilla"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="text-sm text-muted-foreground hover:text-foreground hover:underline"
 							>
-								View full docs →
+								Docker image
 							</a>
 						</div>
-					</Card>
+					</div>
 
-					{/* Chrome Extension Card */}
-					<Card className="bg-white/10 backdrop-blur-sm border-white/20 p-6">
-						<div className="flex items-center gap-3 mb-4">
-							<div className="h-12 w-12 rounded-lg bg-white/20 flex items-center justify-center">
-								<Globe className="h-6 w-6 text-white" />
-							</div>
-							<div>
-								<h3 className="text-xl font-bold text-white">
-									Chrome Extension
-								</h3>
-								<p className="text-sm text-white/70">
-									Browser-based interception
-								</p>
-							</div>
-						</div>
+					<div id="cli" className="border-t border-border/70 pt-5">
+						<h3 className="font-semibold text-foreground">Mockzilla CLI</h3>
+						<p className="mt-1 text-sm text-muted-foreground">
+							Manage folders and mocks from your terminal. Requires Node.js
+							18.18 or newer; installed directly from GitHub.
+						</p>
+						<code className="mt-4 block overflow-x-auto rounded-md border border-border bg-background px-3 py-3 font-mono text-xs leading-5 text-foreground">
+							bun install --global github:andrecrjr/mockzilla
+						</code>
+						<p className="mt-3 text-sm text-muted-foreground">
+							Or with npm:{' '}
+							<code className="font-mono text-xs text-foreground">
+								npm install --global github:andrecrjr/mockzilla
+							</code>
+						</p>
+						<a
+							href="/docs/getting-started/cli"
+							className="mt-3 inline-flex text-sm font-medium text-primary hover:underline"
+						>
+							CLI setup and usage →
+						</a>
+					</div>
 
-						<div className="bg-black/30 rounded-lg p-4 mb-4">
-							<p className="text-sm text-white/80 mb-2">
-								Intercept fetch() and XMLHttpRequest in real-time
-							</p>
-							<ul className="text-xs text-white/60 space-y-1">
-								<li>✓ Flexible pattern matching</li>
-								<li>✓ JSON & text responses</li>
-								<li>✓ Hit tracking & analytics</li>
-								<li>✓ Sync with HTTP Server</li>
-							</ul>
-						</div>
-
-						<div className="flex gap-3">
+					<div className="border-t border-border/70 pt-5">
+						<h3 className="font-semibold text-foreground">Chrome extension</h3>
+						<p className="mt-1 text-sm text-muted-foreground">
+							Intercept frontend requests in your browser and manage rules
+							without changing the app’s base URL.
+						</p>
+						<div className="mt-4 flex items-center gap-4">
 							<a
 								href="https://chromewebstore.google.com/detail/gpbfcijfelgnaabjodgifeopbmnbjpnk/preview"
 								target="_blank"
 								rel="noopener noreferrer"
+								className="text-sm font-medium text-primary hover:underline"
 							>
-								<Button
-									size="sm"
-									className="gap-2 bg-blue-600 hover:bg-blue-700 text-white"
-								>
-									Install Now
-								</Button>
+								Install from Chrome Web Store →
 							</a>
 							<a
 								href="/docs"
-								className="text-sm text-white/80 hover:text-white underline flex items-center"
+								className="text-sm text-muted-foreground hover:text-foreground hover:underline"
 							>
-								Learn more →
+								Documentation
 							</a>
 						</div>
-					</Card>
+					</div>
 				</div>
-
-				<p className="text-center text-sm text-white/60 mt-8">
-					Your server will be available at{' '}
-					<span className="underline text-white/80">
-						http://localhost:36666
-					</span>
-				</p>
 			</div>
 		</section>
 	);

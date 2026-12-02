@@ -19,6 +19,9 @@ Landing (static export) mode serves `/llms.txt`, `/llms-full.txt`, and the stati
 
 Links are relative unless `NEXT_PUBLIC_BASE_URL` is set; set it in deployments so fetch-only agents get absolute URLs.
 
+The shared docs layout displays a note at the top of each docs page asking AI
+assistants to read and follow `https://mockzilla.dev/llms.txt`.
+
 ## Implementation
 
 - `lib/llms-utils.ts`

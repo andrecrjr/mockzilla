@@ -16,23 +16,23 @@ export default function AppLayout({
 		<NuqsAdapter>
 			<ThemeProvider>
 				<nav className="border-b bg-card/50 backdrop-blur-sm sticky top-0 z-50 m-2">
-					<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+					<div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
 						<div className="flex h-16 items-center justify-between">
 							<div className="flex items-center gap-8">
 								<Link
 									href="/app"
-									className="flex items-center gap-4 font-bold text-xl"
+									className="flex items-center gap-2 font-bold text-lg sm:gap-4 sm:text-xl"
 								>
-									<div className="flex h-10 w-20 items-center justify-center rounded-lg">
+									<div className="flex h-10 w-12 items-center justify-center rounded-lg sm:w-20">
 										<img
 											src="/mockzilla-logo.png"
 											alt="Mockzilla logo"
-											className="h-12 w-full invert dark:filter-none"
+											className="h-10 w-full invert dark:filter-none sm:h-12"
 										/>
 									</div>
-									<div className="flex items-center gap-3">
+									<div className="flex items-center gap-2 sm:gap-3">
 										<span className="text-foreground">Mockzilla</span>
-										<span className="rounded-full border border-border px-2 py-0.5 font-medium text-[0.7rem] text-muted-foreground">
+										<span className="hidden rounded-full border border-border px-2 py-0.5 font-medium text-[0.7rem] text-muted-foreground min-[360px]:inline-flex">
 											{MOCKZILLA_VERSION_LABEL}
 										</span>
 									</div>

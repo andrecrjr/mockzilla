@@ -29,10 +29,10 @@ export function LandingNavbar() {
 						</Link>
 						<div className="hidden md:flex items-baseline space-x-6">
 							<a
-								href="#features"
+								href="#how-it-works"
 								className="text-foreground/80 hover:text-foreground px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-accent"
 							>
-								Features
+								How it works
 							</a>
 							<a
 								href="#server"
@@ -66,6 +66,7 @@ export function LandingNavbar() {
 							href="https://github.com/andrecrjr/mockzilla/releases"
 							target="_blank"
 							rel="noopener noreferrer"
+							className="hidden sm:inline-flex"
 						>
 							<Button variant="default" size="sm" className="gap-2">
 								Install now
@@ -86,6 +87,12 @@ export function LandingNavbar() {
 						<button
 							type="button"
 							className="md:hidden p-2 text-foreground/80 hover:text-foreground"
+							aria-label={
+								mobileMenuOpen
+									? 'Close navigation menu'
+									: 'Open navigation menu'
+							}
+							aria-expanded={mobileMenuOpen}
 							onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
 						>
 							{mobileMenuOpen ? (
@@ -107,12 +114,12 @@ export function LandingNavbar() {
 							className="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-foreground/80 hover:text-foreground hover:bg-accent"
 							onClick={() => {
 								document
-									.getElementById('features')
+									.getElementById('how-it-works')
 									?.scrollIntoView({ behavior: 'smooth' });
 								setMobileMenuOpen(false);
 							}}
 						>
-							Features
+							How it works
 						</button>
 						<button
 							type="button"

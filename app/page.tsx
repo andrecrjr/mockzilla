@@ -1,6 +1,7 @@
+import type { Metadata } from 'next';
+import Script from 'next/script';
 import { ChromeExtension } from '@/components/landing/ChromeExtension';
 import { FAQ } from '@/components/landing/FAQ';
-import { Features } from '@/components/landing/Features';
 import { Hero } from '@/components/landing/Hero';
 import { HowItWorks } from '@/components/landing/HowItWorks';
 import { HttpServer } from '@/components/landing/HttpServer';
@@ -8,8 +9,6 @@ import { LandingNavbar } from '@/components/landing/LandingNavbar';
 import { MCPSection } from '@/components/landing/MCPSection';
 import { QuickInstall } from '@/components/landing/QuickInstall';
 import { faqs } from '@/lib/constants/faq';
-import type { Metadata } from 'next';
-import Script from 'next/script';
 
 export const metadata: Metadata = {
 	title: 'Mockzilla | Self-Hosted API Mock Server',
@@ -112,7 +111,6 @@ export default function LandingPage() {
 				<QuickInstall />
 				<HttpServer />
 				<ChromeExtension />
-				<Features />
 				<HowItWorks />
 				<MCPSection />
 				<FAQ />

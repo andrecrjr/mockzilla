@@ -62,6 +62,17 @@ The landing image is served by Nginx. It has no Node or Bun application runtime,
 database client, API routes, or migration scripts. Requests for paths that are
 not packaged static assets return `404`.
 
+The homepage uses a dark-mode mock editor capture at
+public/images/landing/mock-editor-dark.png as its single real product preview.
+Keep this asset in the public directory so it is included in static landing
+exports. Use code examples and feature descriptions for capabilities without a
+current product capture instead of drawing a substitute interface. Keep
+installation steps and MCP tool names aligned with the project documentation;
+avoid placeholder dashboards, unsupported integrations, and invented metrics.
+The Get started section includes the HTTP server, Mockzilla CLI install commands
+from GitHub, and Chrome extension. Keep the CLI prerequisite and setup link in
+sync with `content/docs/getting-started/cli.mdx`.
+
 ## Release Behavior
 
 Landing-only changes are treated as release-ignored changes in CD. Pushes to
