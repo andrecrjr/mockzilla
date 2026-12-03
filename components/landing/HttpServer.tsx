@@ -1,143 +1,76 @@
-'use client';
-
-import { Bot, Database, Server, Zap } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 
-const features = [
+const responseExample = [
+	'GET /api/mock/catalog/users/42',
+	'',
+	JSON.stringify(
+		{
+			id: '{{faker.string.uuid()}}',
+			name: '{{faker.person.fullName()}}',
+			email: '{{faker.internet.email()}}',
+		},
+		null,
+		2,
+	),
+].join('\n');
+
+const serverDetails = [
 	{
-		icon: Database,
-		title: 'PostgreSQL Persistence',
-		description:
-			'Reliable storage for your mock folders, endpoints, and response data.',
+		title: 'Persistent storage',
+		description: 'Keep folders, endpoints, and responses in PostgreSQL.',
 	},
 	{
-		icon: Bot,
-		title: 'MCP Integration',
+		title: 'Static and generated responses',
 		description:
-			'First-class support for AI agents. 24 Model Context Protocol tools for Claude, Cursor, and more.',
+			'Return JSON or text, or generate values with JSON Schema and Faker.',
 	},
 	{
-		icon: Zap,
-		title: 'Dynamic Responses',
-		description:
-			'Generate realistic API responses with JSON Schema and Faker.js.',
+		title: 'Wildcard routes and MCP',
+		description: 'Reuse route definitions and manage mocks from MCP clients.',
 	},
 ];
 
 export function HttpServer() {
 	return (
-		<section id="server" className="py-20 md:py-28">
-			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-				<div className="grid lg:grid-cols-2 gap-12 items-start">
-					{/* Left: Features */}
-					<div>
-						<div className="flex items-center gap-3 mb-4">
-							<div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
-								<Server className="h-6 w-6 text-primary" />
-							</div>
-							<div>
-								<h2 className="text-3xl font-bold text-foreground">
-									Mockzilla HTTP Server
-								</h2>
-								<p className="text-sm text-muted-foreground">
-									Next.js + PostgreSQL mock server
+		<section
+			id="server"
+			className="scroll-mt-20 border-t border-border/60 py-16 md:py-20"
+		>
+			<div className="mx-auto grid max-w-7xl items-start gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+				<div>
+					<p className="text-sm font-medium text-primary">Self-hosted server</p>
+					<h2 className="mt-2 text-3xl font-bold text-foreground">
+						Mockzilla HTTP Server
+					</h2>
+					<p className="mt-4 max-w-xl text-muted-foreground">
+						Serve configured responses from your own Docker host. Add an
+						endpoint once, then use its mock URL from your app or test suite.
+					</p>
+					<ul className="mt-6 divide-y divide-border/70">
+						{serverDetails.map((detail) => (
+							<li key={detail.title} className="py-4 first:pt-0 last:pb-0">
+								<h3 className="font-semibold text-foreground">
+									{detail.title}
+								</h3>
+								<p className="mt-1 text-sm text-muted-foreground">
+									{detail.description}
 								</p>
-							</div>
-						</div>
-
-						<p className="text-muted-foreground mb-8">
-							A powerful, self-hosted mock server that lets you create dynamic
-							API endpoints with JSON Schema interpolation, wildcard routes, and
-							flexible response matching. Perfect for teams that need reliable,
-							consistent mock data during development.
-						</p>
-
-						<div className="space-y-6 mb-8">
-							{features.map((feature) => (
-								<div key={feature.title} className="flex gap-4">
-									<div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-										<feature.icon className="h-5 w-5 text-primary" />
-									</div>
-									<div>
-										<h3 className="font-semibold text-foreground mb-1">
-											{feature.title}
-										</h3>
-										<p className="text-sm text-muted-foreground">
-											{feature.description}
-										</p>
-									</div>
-								</div>
-							))}
-						</div>
-
-						<div className="bg-muted/50 rounded-lg p-4 font-mono text-sm border border-border">
-							<div className="text-muted-foreground mb-2">
-								$ docker pull andrecrjr/mockzilla:latest
-							</div>
-							<div className="text-green-600 dark:text-green-400">
-								✓ Latest version ready
-							</div>
-						</div>
-					</div>
-
-					{/* Right: Terminal Preview + Stats */}
-					<div className="space-y-6">
-						<Card className="mockzilla-border bg-card/50 backdrop-blur-sm overflow-hidden">
-							<div className="flex items-center gap-2 border-b border-border px-4 py-3 bg-muted/50">
-								<div className="h-3 w-3 rounded-full bg-red-500" />
-								<div className="h-3 w-3 rounded-full bg-yellow-500" />
-								<div className="h-3 w-3 rounded-full bg-green-500" />
-								<span className="ml-2 text-xs text-muted-foreground font-mono">
-									GET /api/users
-								</span>
-							</div>
-							<div className="p-4 font-mono text-sm">
-								<pre className="text-xs overflow-x-auto">
-									{`{
-  "id": "usr_abc123",
-  "name": "{{faker.person.fullName()}}",
-  "email": "{{faker.internet.email()}}",
-  "role": "admin",
-  "created_at": "2024-01-15T10:30:00Z"
-}`}
-								</pre>
-							</div>
-						</Card>
-
-						<div className="grid grid-cols-2 gap-4">
-							<Card className="mockzilla-border bg-card/50 backdrop-blur-sm p-4">
-								<div className="flex items-center gap-3">
-									<div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-										<Database className="h-5 w-5 text-primary" />
-									</div>
-									<div>
-										<div className="text-sm font-semibold text-foreground">
-											Folders
-										</div>
-										<div className="text-xs text-muted-foreground">
-											Organize mocks
-										</div>
-									</div>
-								</div>
-							</Card>
-							<Card className="mockzilla-border bg-card/50 backdrop-blur-sm p-4">
-								<div className="flex items-center gap-3">
-									<div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-										<Zap className="h-5 w-5 text-primary" />
-									</div>
-									<div>
-										<div className="text-sm font-semibold text-foreground">
-											Mocks
-										</div>
-										<div className="text-xs text-muted-foreground">
-											Static and dynamic responses
-										</div>
-									</div>
-								</div>
-							</Card>
-						</div>
-					</div>
+							</li>
+						))}
+					</ul>
 				</div>
+
+				<Card className="mockzilla-border overflow-hidden bg-card/50">
+					<div className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 text-sm">
+						<span className="font-medium text-foreground">
+							Response template
+						</span>
+						<span className="text-xs text-muted-foreground">JSON + Faker</span>
+					</div>
+					<pre className="overflow-x-auto p-5 font-mono text-xs leading-6 text-foreground">
+						{responseExample}
+					</pre>
+				</Card>
 			</div>
 		</section>
 	);

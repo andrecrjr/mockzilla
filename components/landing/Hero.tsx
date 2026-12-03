@@ -1,61 +1,40 @@
 'use client';
 
-import { ArrowRight, Copy, Terminal } from 'lucide-react';
-import { useState } from 'react';
-import { toast } from 'sonner';
+import { ArrowRight, Terminal } from 'lucide-react';
+import Image from 'next/image';
 import { DynamicHeadline } from '@/components/landing/DynamicHeadline';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 
-const dockerCommand =
-	'docker run -d -p 36666:36666 -v mockzilla-data:/app/data --name mockzilla andrecrjr/mockzilla:latest';
-
 export function Hero() {
-	const [copied, setCopied] = useState(false);
-
-	const copyToClipboard = () => {
-		navigator.clipboard.writeText(dockerCommand);
-		setCopied(true);
-		toast.success('Copied!', {
-			description: 'Docker command copied to clipboard',
-		});
-		setTimeout(() => setCopied(false), 2000);
-	};
-
 	return (
-		<section className="relative overflow-hidden py-20 md:py-28">
-			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-				<div className="text-center mb-12">
-					{/* Badge */}
-					<div className="inline-flex items-center gap-2 rounded-full border mockzilla-border bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-6">
-						<Terminal className="h-3.5 w-3.5" />
-						Open Source API Mocking Platform
+		<section
+			id="overview"
+			className="relative isolate overflow-hidden py-16 md:py-24"
+		>
+			<div
+				aria-hidden="true"
+				className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/10 via-transparent to-accent/10"
+			/>
+			<div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8">
+				<div>
+					<div className="mb-6 inline-flex items-center gap-2 rounded-full border mockzilla-border bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+						<Terminal aria-hidden="true" className="h-3.5 w-3.5" />
+						Open-source API mocking
 					</div>
-
-					{/* Dynamic Headline */}
-					<h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+					<h1 className="max-w-2xl text-4xl font-bold tracking-tight text-foreground md:text-5xl xl:text-6xl">
 						<DynamicHeadline />
 					</h1>
-
-					{/* Subtitle */}
-					<p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-4">
-						Chrome Extension for instant interception. HTTP Server for dynamic
-						mocking.{' '}
-						<span className="text-foreground font-semibold">
-							Two tools, one ecosystem.
-						</span>
+					<p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+						Create static, schema-generated, and stateful API responses. Serve
+						them with Docker, intercept browser requests in Chrome, or manage
+						mocks with the CLI and MCP-compatible clients.
 					</p>
-					<p className="text-sm text-muted-foreground max-w-2xl mx-auto mb-8">
-						Mock APIs in 30 seconds with JSON Schema + Faker, MCP integration,
-						and flexible route matching.
-					</p>
-
-					{/* CTA Buttons */}
-					<div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+					<div className="mt-8 flex flex-wrap gap-3">
 						<a href="#server">
-							<Button size="lg" className="gap-2 text-base px-8">
-								Deploy Server
-								<ArrowRight className="h-4 w-4" />
+							<Button size="lg" className="gap-2">
+								Start with Docker
+								<ArrowRight aria-hidden="true" className="h-4 w-4" />
 							</Button>
 						</a>
 						<a
@@ -63,122 +42,48 @@ export function Hero() {
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							<Button
-								size="lg"
-								variant="outline"
-								className="gap-2 text-base px-8 mockzilla-border"
-							>
-								Install Extension
-							</Button>
-						</a>
-						<a href="#features">
-							<Button
-								size="lg"
-								variant="ghost"
-								className="gap-2 text-base px-8"
-							>
-								View Features
+							<Button size="lg" variant="outline" className="mockzilla-border">
+								Install Chrome extension
 							</Button>
 						</a>
 					</div>
+					<p className="mt-5 text-sm text-muted-foreground">
+						Self-hosted server · Open source · Optional browser interception
+					</p>
 				</div>
 
-				{/* Preview Cards */}
-				<div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-8">
-					{/* HTTP Server Card */}
-					<Card className="mockzilla-border bg-card/50 backdrop-blur-sm overflow-hidden">
-						<div className="flex items-center gap-2 border-b border-border px-4 py-3 bg-muted/50">
-							<div className="h-3 w-3 rounded-full bg-red-500" />
-							<div className="h-3 w-3 rounded-full bg-yellow-500" />
-							<div className="h-3 w-3 rounded-full bg-green-500" />
-							<span className="ml-2 text-xs text-muted-foreground font-mono">
-								Mockzilla HTTP Server
+				<div>
+					<Card className="mockzilla-border relative overflow-hidden bg-card/80 p-2 shadow-2xl shadow-primary/10 backdrop-blur-sm">
+						<div className="flex items-center gap-2 px-3 py-2.5">
+							<span
+								aria-hidden="true"
+								className="h-2.5 w-2.5 rounded-full bg-red-500"
+							/>
+							<span
+								aria-hidden="true"
+								className="h-2.5 w-2.5 rounded-full bg-yellow-500"
+							/>
+							<span
+								aria-hidden="true"
+								className="h-2.5 w-2.5 rounded-full bg-green-500"
+							/>
+							<span className="ml-2 text-xs font-medium text-muted-foreground">
+								Mock editor · Advanced matching
 							</span>
 						</div>
-						<div className="p-4 font-mono text-sm">
-							<div className="text-muted-foreground mb-2">
-								<span className="text-green-600 dark:text-green-400">GET</span>{' '}
-								/api/users
-							</div>
-							<div className="text-muted-foreground mb-2">
-								<span className="text-green-600 dark:text-green-400">POST</span>{' '}
-								/api/products
-							</div>
-							<div className="text-muted-foreground mb-4">
-								<span className="text-green-600 dark:text-green-400">PUT</span>{' '}
-								/api/orders/123
-							</div>
-							<div className="text-xs text-muted-foreground">
-								{/* Dynamic responses with Faker.js */}
-							</div>{' '}
-							<pre className="text-xs overflow-x-auto text-foreground mt-1">
-								{`{
-  "id": "{{faker.string.uuid()}}",
-  "name": "{{faker.person.fullName()}}",
-  "email": "{{faker.internet.email()}}"
-}`}
-							</pre>
-						</div>
+						<Image
+							src="/images/landing/mock-editor-dark.png"
+							alt="Mockzilla mock editor in dark mode, showing a wildcard endpoint with specific product responses and a fallback."
+							width={1920}
+							height={1080}
+							priority
+							unoptimized
+							className="h-auto w-full rounded-md border border-border/70"
+						/>
 					</Card>
-
-					{/* Chrome Extension Card */}
-					<Card className="mockzilla-border bg-card/50 backdrop-blur-sm overflow-hidden">
-						<div className="flex items-center gap-2 border-b border-border px-4 py-3 bg-muted/50">
-							<div className="h-3 w-3 rounded-full bg-red-500" />
-							<div className="h-3 w-3 rounded-full bg-yellow-500" />
-							<div className="h-3 w-3 rounded-full bg-green-500" />
-							<span className="ml-2 text-xs text-muted-foreground font-mono">
-								Mockzilla Extension
-							</span>
-						</div>
-						<div className="p-4 font-mono text-sm space-y-3">
-							<div className="border border-border rounded p-2">
-								<div className="flex items-center justify-between mb-1">
-									<span className="text-primary text-xs font-semibold">
-										/api/users
-									</span>
-									<span className="text-xs text-muted-foreground">Hits: 5</span>
-								</div>
-								<div className="text-xs text-muted-foreground">
-									Type: JSON | Status: 200
-								</div>
-							</div>
-							<div className="border border-border rounded p-2">
-								<div className="flex items-center justify-between mb-1">
-									<span className="text-primary text-xs font-semibold">
-										/api/products/*
-									</span>
-									<span className="text-xs text-muted-foreground">Hits: 2</span>
-								</div>
-								<div className="text-xs text-muted-foreground">
-									Type: JSON | Status: 200
-								</div>
-							</div>
-							<div className="text-xs text-muted-foreground mt-2">
-								✓ Intercepting fetch() and XMLHttpRequest
-							</div>
-						</div>
-					</Card>
-				</div>
-
-				{/* Quick Docker Command */}
-				<div className="max-w-3xl mx-auto">
-					<Card className="mockzilla-border bg-card/80 backdrop-blur-sm p-4">
-						<div className="flex items-center gap-4">
-							<div className="flex-1 font-mono text-sm text-muted-foreground overflow-x-auto whitespace-nowrap">
-								$ {dockerCommand}
-							</div>
-							<Button
-								variant="ghost"
-								size="sm"
-								onClick={copyToClipboard}
-								className="shrink-0 gap-2"
-							>
-								<Copy className="h-4 w-4" />
-								{copied ? 'Copied!' : 'Copy'}
-							</Button>
-						</div>
-					</Card>
+					<p className="mt-3 text-center text-xs text-muted-foreground">
+						Wildcard matching with specific responses and a fallback
+					</p>
 				</div>
 			</div>
 		</section>

@@ -108,6 +108,12 @@ While we use standard Tailwind spacing utilities, certain patterns are prevalent
 *   **Query Param Form Rows**: Query parameter key/value rows in mock forms use stable row identity while typing and fixed grid tracks with `minmax(0, 1fr)` input columns, so focused inputs are not remounted and long values stay constrained inside the form.
 *   **Pagination Page Size Changes**: Changing rows per page resets the current page to 1, and paginated views clamp out-of-range `page` query values after data loads so a valid collection cannot render as an empty state because of a stale offset.
 
+### Application Navigation
+
+The application header spans the available viewport width. Responsive horizontal
+padding keeps its left and right controls near the screen edges without a
+centered max-width container.
+
 ### Custom Utilities
 *   **`.scrollbar-thin`**: A custom utility for Firefox and Webkit to provide a non-obtrusive scrolling experience.
     *   **Thumb**: `theme('colors.gray.400')`

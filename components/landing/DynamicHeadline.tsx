@@ -3,21 +3,11 @@
 import { useEffect, useState } from 'react';
 
 const headlines = [
-	'🚀 Mock APIs in 30 Seconds',
-	"🤖 Your QA Team's Best Friend",
-	'⚡ Stop Waiting for Backend Teams',
-	'🎯 Test Any API Response Instantly',
-	'🔨 Build Faster with Realistic Mocks',
-	"💻 Your Frontend Team's Best Friend",
-	"🛠️ Your Backend Team's Best Friend",
-	'🌐 Deploy Your Mock Server Now',
-	'🔄 Intercept Requests in Real-Time',
-	'✨ Ship Features Without Backend Delays',
-	'⚡ Prototype at Lightning Speed',
-	'🚫 Never Block on APIs Again',
-	'🎬 From Zero to Mocking in Seconds',
-	'🎛️ Your Backend, Your Rules',
-	'🧠 AI-Powered Mock Generation',
+	'Test API behavior before the backend is ready.',
+	'Serve predictable responses for every route.',
+	'Try edge cases without changing your app.',
+	'Model stateful flows without a live backend.',
+	'Inspect your API mocks in the browser.',
 ];
 
 export function DynamicHeadline() {
@@ -44,6 +34,7 @@ export function DynamicHeadline() {
 
 	return (
 		<span
+			aria-live="off"
 			className={`transition-opacity duration-300 ease-in-out ${
 				isFading ? 'opacity-0' : 'opacity-100'
 			}`}

@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/andrecrjr/mockzilla/compare/v1.1.0...v1.2.0) (2026-12-03)
+
+
+### Features
+
+* refresh landing page and CLI onboarding ([b7882f6](https://github.com/andrecrjr/mockzilla/commit/b7882f651cfbed7ab76aad1531fa2a95d07bf160))
+
 # [1.1.0](https://github.com/andrecrjr/mockzilla/compare/v1.0.7...v1.1.0) (2026-11-19)
 
 
